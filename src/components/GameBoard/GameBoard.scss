@@ -1,0 +1,315 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@600;700;800&display=swap');
+
+:root {
+  --green-dark:  #1a472a;
+  --green-mid:   #2d6a4f;
+  --green-light: #52b788;
+  --yellow:      #ffd93d;
+  --orange:      #ff6b35;
+  --white:       #ffffff;
+  --card-bg:     rgba(255, 255, 255, 0.08);
+  --card-border: rgba(255, 255, 255, 0.18);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+#GameBoard {
+  font-family: 'Nunito', sans-serif;
+  position: relative;
+
+  /* FIX: lock the board to exactly the viewport height.
+     Without this, every canvas redraw that slightly changes
+     the canvas element's intrinsic size causes the browser to
+     reflow the page and the whole board jumps up and down. */
+  width: 100%;
+  height: 100vh;
+  min-height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;           /* never let content push outside */
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 12px 8px;
+
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(107,203,74,0.18) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 80%, rgba(255,215,61,0.10) 0%, transparent 55%),
+    linear-gradient(170deg, #1a6b2e 0%, #0d3d1a 100%);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+  }
+}
+
+// ── Clouds ────────────────────────────────────────────────────────────────────
+.cloud {
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0.15;
+  pointer-events: none;
+  animation: floatCloud linear infinite;
+  filter: blur(1px);
+  z-index: 0;
+}
+.cloud-1 { top: 6%;  left: -60px; animation-duration: 24s; font-size: 2.6rem; }
+.cloud-2 { top: 18%; left: -60px; animation-duration: 32s; animation-delay: 9s;  font-size: 1.8rem; }
+.cloud-3 { top: 4%;  left: -60px; animation-duration: 28s; animation-delay: 16s; }
+
+@keyframes floatCloud {
+  from { transform: translateX(-80px); }
+  to   { transform: translateX(calc(100vw + 80px)); }
+}
+
+// ── Info bar ──────────────────────────────────────────────────────────────────
+.info-bar {
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* FIX: fixed height so it never causes layout shift */
+  height: 54px;
+  flex-shrink: 0;
+  padding: 0 18px;
+  margin-bottom: 6px;
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid var(--card-border);
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.3);
+  position: relative;
+  z-index: 2;
+}
+
+.game-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.title-snake-emoji {
+  font-size: 1.5rem;
+  display: inline-block;
+  animation: wriggle 2s ease-in-out infinite;
+}
+.title-snake-emoji.flip {
+  animation: wriggleFlip 2s ease-in-out infinite 0.4s;
+}
+@keyframes wriggle {
+  0%, 100% { transform: rotate(-8deg); }
+  50%       { transform: rotate(8deg); }
+}
+@keyframes wriggleFlip {
+  0%, 100% { transform: scaleX(-1) rotate(-8deg); }
+  50%       { transform: scaleX(-1) rotate(8deg); }
+}
+
+.game-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+  color: var(--white);
+  letter-spacing: 1px;
+  text-shadow: 0 2px 0 rgba(0,0,0,0.3), 0 0 18px rgba(107,203,74,0.5);
+}
+
+// ── Stat chips ────────────────────────────────────────────────────────────────
+.game-stats { display: flex; gap: 10px; align-items: center; }
+
+.stat-chip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 14px;
+  border-radius: 50px;
+  border: 2px solid transparent;
+  font-family: 'Fredoka One', cursive;
+  font-size: 0.95rem;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.22);
+}
+
+.timer-chip {
+  background: linear-gradient(135deg, #1a472a, #2d6a4f);
+  border-color: #52b788;
+  color: #b7e4c7;
+  .stat-value { color: #d8f3dc; font-size: 1.05rem; }
+
+  &.low-time {
+    background: linear-gradient(135deg, #7f1d1d, #991b1b);
+    border-color: #ff4757;
+    animation: urgentPulse 0.6s ease infinite;
+    .stat-value { color: #fca5a5; }
+  }
+}
+
+.score-chip {
+  background: linear-gradient(135deg, #78350f, #92400e);
+  border-color: var(--yellow);
+  color: #fde68a;
+  .stat-value { color: var(--yellow); font-size: 1.05rem; }
+}
+
+.stat-icon  { font-size: 1.1rem; }
+.stat-label { font-size: 0.7rem; opacity: 0.75; text-transform: uppercase; letter-spacing: 1px; }
+
+@keyframes urgentPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,71,87,0.6); }
+  50%       { box-shadow: 0 0 0 5px rgba(255,71,87,0); }
+}
+
+// ── Legend bar ────────────────────────────────────────────────────────────────
+.legend-bar {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+  margin-bottom: 6px;
+  flex-wrap: nowrap;
+  justify-content: center;
+  z-index: 2;
+  position: relative;
+}
+
+.legend-item {
+  font-family: 'Fredoka One', cursive;
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.72);
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 20px;
+  padding: 2px 10px;
+  white-space: nowrap;
+
+  &.golden { color: var(--yellow); }
+  &.danger { color: #ff8a80; }
+}
+
+// ── Main canvas — takes all remaining height ───────────────────────────────────
+.main-canvas {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+
+  /* FIX: flex-grow fills remaining space; canvas stays centered
+     and the overall board height never changes */
+  flex: 1 1 auto;
+  min-height: 0;   /* needed for flex children to shrink properly */
+  width: 100%;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 20px;
+    background: radial-gradient(ellipse, rgba(107,203,74,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+}
+
+// ── Bottom bar ────────────────────────────────────────────────────────────────
+.btm-bar {
+  flex-shrink: 0;
+  margin-top: 6px;
+  z-index: 2;
+  position: relative;
+}
+
+.btm-hint {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.38);
+  letter-spacing: 0.4px;
+}
+
+// ── Game Over ─────────────────────────────────────────────────────────────────
+.game-over {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.game-over-card {
+  background: linear-gradient(145deg, #1a472a, #0d3318);
+  border: 3px solid #52b788;
+  border-radius: 24px;
+  padding: 36px 48px;
+  text-align: center;
+  box-shadow: 0 0 0 5px rgba(82,183,136,0.15), 0 28px 70px rgba(0,0,0,0.55);
+  animation: cardPop 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-width: 290px;
+}
+
+@keyframes cardPop {
+  from { transform: scale(0.6); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+.game-over-emoji {
+  font-size: 3.6rem;
+  animation: bounceEmoji 0.8s cubic-bezier(0.34,1.56,0.64,1) 0.3s both;
+}
+
+@keyframes bounceEmoji {
+  from { transform: scale(0) rotate(-20deg); }
+  to   { transform: scale(1) rotate(0deg); }
+}
+
+.game-over-title    { font-family: 'Fredoka One', cursive; font-size: 2rem; color: var(--white); }
+.game-over-subtitle { font-family: 'Nunito', sans-serif; font-size: 1rem; color: rgba(255,255,255,0.6); }
+
+.final-score-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255,255,255,0.08);
+  border: 1.5px solid rgba(255,255,255,0.14);
+  border-radius: 14px;
+  padding: 10px 30px;
+}
+
+.final-score-label { font-size: 0.75rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1.5px; }
+.final-score-value { font-family: 'Fredoka One', cursive; font-size: 2.8rem; color: var(--yellow); text-shadow: 0 0 18px rgba(255,217,61,0.55); line-height: 1; }
+
+.score-stars { font-size: 1.8rem; letter-spacing: 5px; animation: starReveal 0.5s ease 0.6s both; }
+
+@keyframes starReveal {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.play-again-btn {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.15rem;
+  color: var(--white);
+  background: linear-gradient(135deg, #2d6a4f, #52b788);
+  border: 3px solid #74c69d;
+  border-radius: 50px;
+  padding: 10px 32px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #1b4332, 0 7px 18px rgba(0,0,0,0.28);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  margin-top: 2px;
+
+  &:hover  { transform: translateY(-3px); box-shadow: 0 8px 0 #1b4332, 0 10px 22px rgba(0,0,0,0.28); }
+  &:active { transform: translateY(3px);  box-shadow: 0 2px 0 #1b4332, 0 3px 10px rgba(0,0,0,0.28); }
+}

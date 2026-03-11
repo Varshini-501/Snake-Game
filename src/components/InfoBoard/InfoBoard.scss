@@ -1,0 +1,35 @@
+#InfoBoard {
+  width: 100%;
+}
+
+.tutorial {
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.indication {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+}
+
+.step {
+  margin-bottom: 6px;
+}
+
+.image {
+  margin-top: 10px;
+}
+
+.sprite {
+  width: 120px;
+  height: 120px;
+  background-image: url("../../assets/icons/sprite.png");
+  background-size: cover;
+}

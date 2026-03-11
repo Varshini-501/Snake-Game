@@ -1,0 +1,181 @@
+/* WebcamController.css */
+
+.webcam-controller {
+  width: 220px;
+  background: linear-gradient(160deg, #1a1a2e, #16213e);
+  border: 2px solid #0f3460;
+  border-radius: 16px;
+  padding: 12px;
+  color: white;
+  font-family: Arial, sans-serif;
+  box-shadow:
+    0 8px 32px rgba(0,0,0,0.5),
+    0 0 0 1px rgba(255,255,255,0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  user-select: none;
+}
+
+/* ── Header ── */
+.wc-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.wc-icon  { font-size: 18px; }
+.wc-title {
+  font-size: 14px;
+  font-weight: bold;
+  flex: 1;
+  letter-spacing: 0.5px;
+}
+.wc-status {
+  font-size: 11px;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+.wc-status.on  { background: #1b5e20; color: #69f0ae; }
+.wc-status.off { background: #b71c1c33; color: #ef9a9a; }
+
+/* ── Video ── */
+.wc-video-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/3;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid #0f3460;
+}
+.wc-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1); /* mirror so it feels natural */
+  border-radius: 10px;
+}
+.wc-video.hidden  { display: none; }
+.wc-video.visible { display: block; }
+
+.wc-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.wc-placeholder-icon { font-size: 36px; opacity: 0.4; }
+.wc-placeholder-text { font-size: 12px; color: #666; }
+
+/* Direction overlay on video */
+.wc-overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.wc-overlay-arrow {
+  font-size: 28px;
+  font-weight: bold;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+}
+
+/* ── Direction Display ── */
+.wc-direction-box {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  padding: 8px 10px;
+  min-height: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+}
+.wc-paper-dir {
+  font-size: 12px;
+  color: #aaa;
+}
+.wc-paper-dir strong { color: white; }
+.wc-snake-dir {
+  font-size: 13px;
+  font-weight: bold;
+}
+.wc-waiting {
+  font-size: 12px;
+  color: #666;
+  text-align: center;
+}
+
+/* ── Error ── */
+.wc-error {
+  background: #b71c1c33;
+  border: 1px solid #b71c1c;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 11px;
+  color: #ef9a9a;
+}
+
+/* ── Buttons ── */
+.wc-controls { display: flex; }
+.wc-btn {
+  width: 100%;
+  padding: 8px 0;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.3px;
+}
+.wc-btn.start {
+  background: linear-gradient(135deg, #4caf50, #2e7d32);
+  color: white;
+}
+.wc-btn.start:hover  { transform: translateY(-1px); box-shadow: 0 4px 12px #4caf5066; }
+.wc-btn.start:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+.wc-btn.stop {
+  background: linear-gradient(135deg, #f44336, #b71c1c);
+  color: white;
+}
+.wc-btn.stop:hover { transform: translateY(-1px); box-shadow: 0 4px 12px #f4433666; }
+
+/* ── Instructions ── */
+.wc-instructions {
+  background: rgba(255,255,255,0.03);
+  border-radius: 8px;
+  padding: 8px 10px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.wc-inst-title {
+  font-size: 11px;
+  color: #888;
+  margin-bottom: 5px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.wc-inst-row {
+  font-size: 11px;
+  color: #ccc;
+  font-family: monospace;
+  line-height: 1.8;
+}
+
+/* ── Outer layout wrapper (added to SnakeCanvas) ── */
+.snake-canvas-outer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+}

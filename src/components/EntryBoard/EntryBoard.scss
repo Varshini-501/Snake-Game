@@ -1,0 +1,307 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@600;700;800&display=swap');
+
+// ── Variables (match GameBoard) ────────────────────────────────────────────────
+:root {
+  --green-dark:  #1a472a;
+  --green-mid:   #2d6a4f;
+  --green-light: #52b788;
+  --yellow:      #ffd93d;
+  --orange:      #ff6b35;
+  --white:       #ffffff;
+  --card-bg:     rgba(255, 255, 255, 0.08);
+  --card-border: rgba(255, 255, 255, 0.18);
+}
+
+// ── Board wrapper ──────────────────────────────────────────────────────────────
+#EntryBoard {
+  font-family: 'Nunito', sans-serif;
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40px 5%;
+  overflow: hidden;
+
+  background:
+    radial-gradient(ellipse at 15% 20%, rgba(107,203,74,0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 75%, rgba(255,217,61,0.10) 0%, transparent 50%),
+    linear-gradient(160deg, #1a6b2e 0%, #0d3d1a 100%);
+
+  // Subtle dot pattern
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 30px 30px;
+    pointer-events: none;
+  }
+}
+
+// ── Floating bg decorations ────────────────────────────────────────────────────
+.bg-deco {
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0.12;
+  pointer-events: none;
+  animation: floatDeco ease-in-out infinite;
+  filter: blur(0.5px);
+}
+
+.deco-1 { top: 10%; left: 5%;  animation-duration: 5.5s; animation-delay: 0s;   font-size: 2.4rem; }
+.deco-2 { top: 65%; left: 8%;  animation-duration: 4.8s; animation-delay: 1.2s; font-size: 1.8rem; }
+.deco-3 { top: 30%; left: 48%; animation-duration: 6.0s; animation-delay: 0.8s; font-size: 1.6rem; }
+.deco-4 { top: 80%; left: 60%; animation-duration: 5.2s; animation-delay: 2.0s; font-size: 2.2rem; }
+.deco-5 { top: 15%; left: 72%; animation-duration: 4.5s; animation-delay: 0.4s; font-size: 1.9rem; }
+.deco-6 { top: 55%; left: 88%; animation-duration: 5.8s; animation-delay: 1.6s; font-size: 2rem;   }
+
+@keyframes floatDeco {
+  0%, 100% { transform: translateY(0px)   rotate(0deg); }
+  33%       { transform: translateY(-14px) rotate(6deg); }
+  66%       { transform: translateY(8px)   rotate(-4deg); }
+}
+
+// ── Left side ──────────────────────────────────────────────────────────────────
+.left-side {
+  width: 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  position: relative;
+  z-index: 2;
+}
+
+.left-side__top {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+// ── Snake mascot ───────────────────────────────────────────────────────────────
+.snake-mascot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mascot-snake {
+  font-size: 3.5rem;
+  display: inline-block;
+  animation: mascotBounce 1.4s ease-in-out infinite;
+  transform-origin: center bottom;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+}
+
+@keyframes mascotBounce {
+  0%, 100% { transform: translateY(0)   rotate(-5deg); }
+  30%       { transform: translateY(-10px) rotate(5deg); }
+  60%       { transform: translateY(-4px)  rotate(-3deg); }
+}
+
+.mascot-speech {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1rem;
+  color: var(--white);
+  background: var(--card-bg);
+  border: 1.5px solid var(--card-border);
+  backdrop-filter: blur(8px);
+  border-radius: 16px 16px 16px 4px;
+  padding: 8px 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  position: relative;
+  animation: speechPop 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.4s both;
+
+  // Small tail
+  &::before {
+    content: '';
+    position: absolute;
+    left: -8px;
+    bottom: 8px;
+    width: 0;
+    height: 0;
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+    border-right: 8px solid rgba(255,255,255,0.18);
+  }
+}
+
+@keyframes speechPop {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+// ── Title ──────────────────────────────────────────────────────────────────────
+.title {
+  font-family: 'Fredoka One', cursive;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  gap: 2px;
+}
+
+.title-word {
+  display: block;
+  animation: titleSlide 0.6s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+.t1 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  color: var(--white);
+  text-shadow: 0 3px 0 rgba(0,0,0,0.3);
+  animation-delay: 0.1s;
+}
+
+.t2 {
+  font-size: clamp(3rem, 7vw, 5rem);
+  color: var(--yellow);
+  text-shadow:
+    0 4px 0 rgba(0,0,0,0.3),
+    0 0 30px rgba(255,217,61,0.4);
+  animation-delay: 0.25s;
+}
+
+@keyframes titleSlide {
+  from { transform: translateX(-40px); opacity: 0; }
+  to   { transform: translateX(0);     opacity: 1; }
+}
+
+// ── Subtitle ───────────────────────────────────────────────────────────────────
+.subtitle {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.72);
+  line-height: 1.7;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 12px 18px;
+  backdrop-filter: blur(8px);
+  animation: fadeUp 0.5s ease 0.5s both;
+}
+
+@keyframes fadeUp {
+  from { transform: translateY(16px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+// ── Infos list ─────────────────────────────────────────────────────────────────
+.infos {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: fadeUp 0.5s ease 0.65s both;
+}
+
+.info {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.45);
+
+  a {
+    text-decoration: none;
+    color: var(--green-light);
+    font-weight: 700;
+    transition: color 0.2s ease;
+
+    &:hover { color: var(--yellow); }
+  }
+}
+
+// ── Bottom / Start button ──────────────────────────────────────────────────────
+.left-side__btm {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  animation: fadeUp 0.5s ease 0.75s both;
+}
+
+.start-btn {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.5rem;
+  color: var(--white);
+  background: linear-gradient(135deg, #ff6b35, #ff4500);
+  border: 3px solid #ff8c61;
+  border-radius: 50px;
+  padding: 14px 42px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 1px;
+  box-shadow:
+    0 8px 0 #c03000,
+    0 12px 28px rgba(255,69,0,0.4);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  position: relative;
+  overflow: hidden;
+
+  // Shine sweep
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255,255,255,0.25), transparent);
+    animation: shineSweep 2.5s ease infinite 1s;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 0 #c03000, 0 18px 32px rgba(255,69,0,0.45);
+  }
+
+  &:active {
+    transform: translateY(5px);
+    box-shadow: 0 3px 0 #c03000, 0 4px 12px rgba(255,69,0,0.3);
+  }
+}
+
+@keyframes shineSweep {
+  0%   { left: -75%; }
+  60%  { left: 125%; }
+  100% { left: 125%; }
+}
+
+.btn-icon { font-size: 1.6rem; }
+.btn-text { position: relative; z-index: 1; }
+
+.start-hint {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.35);
+  font-family: 'Nunito', sans-serif;
+  padding-left: 4px;
+}
+
+// ── Right side ─────────────────────────────────────────────────────────────────
+.right-side {
+  width: 46%;
+  position: relative;
+  z-index: 2;
+  animation: fadeUp 0.6s ease 0.5s both;
+}
+
+// ── Responsive ─────────────────────────────────────────────────────────────────
+@media (max-width: 700px) {
+  #EntryBoard {
+    flex-direction: column;
+    padding: 30px 6%;
+    gap: 30px;
+  }
+
+  .left-side,
+  .right-side {
+    width: 100%;
+  }
+
+  .left-side__btm { align-items: center; }
+  .title { text-align: center; }
+  .snake-mascot { justify-content: center; }
+  .subtitle { text-align: center; }
+  .infos { align-items: center; }
+}
